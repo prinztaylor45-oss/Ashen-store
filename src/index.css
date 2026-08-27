@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3, .display {
+    font-family: theme('fontFamily.display');
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-ink px-6 py-3 text-paper font-body font-medium tracking-wide hover:bg-signal transition-all active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center border border-ink px-6 py-3 text-ink font-medium tracking-wide hover:bg-ink hover:text-paper transition-all active:scale-95;
+  }
+  .input {
+    @apply w-full border border-line bg-paper px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-signal;
+  }
+  .label {
+    @apply block text-[11px] uppercase tracking-[0.15em] text-mist mb-1.5;
+  }
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-signal;
+  }
+}
