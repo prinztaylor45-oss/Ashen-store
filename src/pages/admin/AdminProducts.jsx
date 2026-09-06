@@ -6,7 +6,7 @@ export default function AdminProducts() {
   const [variantsByProduct, setVariantsByProduct] = useState({});
   const [imagesByProduct, setImagesByProduct] = useState({});
 
-  const [newProduct, setNewProduct] = useState({ name: '', category: 'shirt', price: '', description: '' });
+  const [newProduct, setNewProduct] = useState({ name: '', category: 'shirt', gender: 'unisex', price: '', description: '' });
   const [newVariant, setNewVariant] = useState({});
   const [uploadingFor, setUploadingFor] = useState(null);
   const [error, setError] = useState(null);
@@ -42,11 +42,12 @@ export default function AdminProducts() {
     const { error } = await supabase.from('products').insert({
       name: newProduct.name,
       category: newProduct.category,
+      gender: newProduct.gender,
       price: Number(newProduct.price),
       description: newProduct.description,
     });
     if (error) return setError(error.message);
-    setNewProduct({ name: '', category: 'shirt', price: '', description: '' });
+    setNewProduct({ name: '', category: 'shirt', gender: 'unisex', price: '', description: '' });
     loadAll();
   }
 
@@ -124,8 +125,17 @@ export default function AdminProducts() {
           <select className="input" value={newProduct.category} onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}>
             <option value="shirt">Shirt</option>
             <option value="trousers">Trousers</option>
+            <option value="dress">Dress</option>
             <option value="hat">Hat / Beanie</option>
             <option value="accessory">Accessory</option>
+          </select>
+        </div>
+        <div>
+          <label className="label">Section</label>
+          <select className="input" value={newProduct.gender} onChange={(e) => setNewProduct({ ...newProduct, gender: e.target.value })}>
+            <option value="unisex">Unisex</option>
+            <option value="women">Women</option>
+            <option value="men">Men</option>
           </select>
         </div>
         <div>
@@ -145,7 +155,7 @@ export default function AdminProducts() {
           <div key={p.id} className="border border-line p-5">
             <div className="flex justify-between items-start mb-4 flex-wrap gap-2">
               <div>
-                <h2 className="font-medium">{p.name} <span className="text-xs text-mist">({p.category})</span></h2>
+                <h2 className="font-medium">{p.name} <span className="text-xs text-mist">({p.category} · {p.gender})</span></h2>
                 <p className="text-sm text-mist">${Number(p.price).toFixed(2)}</p>
               </div>
               <div className="flex gap-2">

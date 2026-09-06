@@ -67,7 +67,7 @@ export default function ProductDetail() {
       return;
     }
     if (selectedVariant.stock_quantity < quantity) {
-      setError(`Only ${selectedVariant.stock_quantity} left in this size.`);
+      setError('That quantity isn\'t available in this size — try a smaller amount.');
       return;
     }
     addItem({
@@ -168,7 +168,7 @@ export default function ProductDetail() {
             })}
           </div>
           {selectedVariant && selectedVariant.stock_quantity <= 3 && selectedVariant.stock_quantity > 0 && (
-            <p className="text-xs text-signal mt-2">Only {selectedVariant.stock_quantity} left</p>
+            <p className="text-xs text-signal mt-2">Low stock</p>
           )}
         </section>
 

@@ -1,5 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import CustomCursor from './components/CustomCursor';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 
@@ -21,6 +23,7 @@ import AdminOrderDetail from './pages/admin/AdminOrderDetail';
 export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
+      <CustomCursor />
       <Navbar />
       <main className="flex-1">
         <Routes>
@@ -41,6 +44,7 @@ export default function App() {
           <Route path="/admin/orders/:orderId" element={<AdminRoute><AdminOrderDetail /></AdminRoute>} />
         </Routes>
       </main>
+      <Footer />
     </div>
   );
 }

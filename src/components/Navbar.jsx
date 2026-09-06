@@ -15,11 +15,10 @@ export default function Navbar() {
         </Link>
 
         <nav className="flex items-center gap-7 text-xs uppercase tracking-[0.15em]">
-          <Link to="/shop" className="hover:text-signal transition-colors">Shop</Link>
-          <Link to="/shop?category=shirt" className="hover:text-signal transition-colors hidden sm:inline">Shirts</Link>
-          <Link to="/shop?category=trousers" className="hover:text-signal transition-colors hidden sm:inline">Trousers</Link>
-          <Link to="/shop?category=hat" className="hover:text-signal transition-colors hidden sm:inline">Hats</Link>
-          <Link to="/shop?category=accessory" className="hover:text-signal transition-colors hidden sm:inline">Accessories</Link>
+          <Link to="/shop?gender=women" className="hover:text-signal transition-colors hidden sm:inline">Women</Link>
+          <Link to="/shop?gender=men" className="hover:text-signal transition-colors hidden sm:inline">Men</Link>
+          <Link to="/shop?gender=unisex" className="hover:text-signal transition-colors hidden sm:inline">Unisex</Link>
+          <Link to="/shop" className="hover:text-signal transition-colors">Shop all</Link>
           {user && <Link to="/orders" className="hover:text-signal transition-colors">Orders</Link>}
           {isAdmin && <Link to="/admin" className="hover:text-signal transition-colors text-signal">Admin</Link>}
           <Link to="/cart" className="hover:text-signal transition-colors">

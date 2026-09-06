@@ -11,8 +11,15 @@ export default function ProductCard({ product, imageUrl, colorSwatches = [], tal
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-mist text-xs uppercase tracking-widest">
-            No image
+          <div
+            className="w-full h-full flex items-end p-4"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(135deg, #34383D 0, #34383D 2px, transparent 2px, transparent 14px)',
+              backgroundColor: '#D9DCDD',
+            }}
+          >
+            <span className="font-display text-4xl text-ink/20">A</span>
           </div>
         )}
         <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-300" />

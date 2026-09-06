@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0F0F0F',        // near-black — primary text, backgrounds
-        paper: '#F6F5F2',      // off-white — page background
-        signal: '#E4402C',     // single sharp accent — CTAs, highlights
-        mist: '#B8B6AF',       // muted grey — secondary text, borders
-        line: '#DEDCD4',       // hairline borders/dividers
+        ink: '#34383D',        // deep grey — primary text, backgrounds
+        paper: '#F5F6F6',      // off-white — page background
+        signal: '#17BFAE',     // turquoise — single sharp accent, CTAs, highlights
+        mist: '#8B9296',       // muted grey — secondary text, borders
+        line: '#D9DCDD',       // hairline borders/dividers
       },
       fontFamily: {
         display: ['"Bebas Neue"', 'Impact', 'sans-serif'],

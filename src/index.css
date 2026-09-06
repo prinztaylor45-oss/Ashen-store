@@ -7,6 +7,15 @@
     font-family: theme('fontFamily.display');
     letter-spacing: -0.01em;
   }
+
+  ::selection {
+    background: #34383D;
+    color: #F5F6F6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @layer components {
@@ -26,3 +35,79 @@
     @apply font-mono text-xs tracking-[0.2em] uppercase text-signal;
   }
 }
+
+/* Subtle film-grain texture, layered over any section with .grain */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Infinite scrolling marquee */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+/* Scroll-reveal: JS toggles .is-visible via IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom cursor (desktop / fine-pointer only — see CustomCursor.jsx) */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #34383D;
+}
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #34383D;
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.cursor-ring.cursor-hover {
+  width: 56px;
+  height: 56px;
+  border-color: #17BFAE;
+}
+
+/* Thin, editorial scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F6F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #34383D;
+  border: 3px solid #F5F6F6;
+}
+
